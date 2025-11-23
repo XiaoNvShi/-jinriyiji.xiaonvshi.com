@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日宜忌 & 未来30天宜忌 - 肖女士</title>
+<meta name="description" content="查看今日宜忌及未来30天的宜忌信息，包括每日平安吉事与不宜事项，让您参考安排生活与出行。">
+<meta name="keywords" content="今日宜忌,老黄历,黄历查询,肖女士,未来30天宜忌,平安吉事,不宜事项">
+<link rel="canonical" href="https://jinriyiji.xiaonvshi.com/">
+
+<!-- Open Graph for social sharing -->
+<meta property="og:title" content="今日宜忌 & 未来30天宜忌 - 肖女士">
+<meta property="og:description" content="查看今日宜忌及未来30天的宜忌信息，包括每日平安吉事与不宜事项，让您参考安排生活与出行。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinriyiji.xiaonvshi.com/">
+<meta property="og:site_name" content="肖女士宜忌黄历">
+
+<style>
+/* 全局 */
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei", sans-serif;
+  background: #fff6e5;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 80px 20px;
+}
+
+/* 大标题 */
+h1 {
+  font-size: 3rem;
+  color: #b85c00;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  margin-bottom: 15px;
+}
+
+/* 今日日期 */
+.date-box {
+  font-size: 1.8rem;
+  color: #8b4000;
+  margin-bottom: 40px;
+  padding: 12px 30px;
+  border-radius: 20px;
+  background: #ffe6b3;
+  box-shadow: 3px 3px 15px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+/* 今日宜忌 */
+.today {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+.today .card {
+  flex: 0 0 300px; /* 固定宽度，与未来30天每列一致 */
+  min-width: 250px;
+  padding: 20px 15px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: #fff; /* 白色卡片背景 */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  font-size: 1rem;
+}
+
+/* 宜/忌字圆形边框及颜色 */
+.today .card h2,
+.day-cards .title {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.today .card.yi h2,
+.day-cards .title.yi { 
+  border: 2px solid #4CAF50; 
+  background: #e6f5e6; 
+  color: #4CAF50;
+}
+
+.today .card.ji h2,
+.day-cards .title.ji { 
+  border: 2px solid #F44336; 
+  background: #fce6e6; 
+  color: #F44336;
+}
+
+/* 今日宜/忌内容背景 */
+.today .list {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.today .list span {
+  padding: 6px 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px; /* 垂直居中 */
+}
+
+.yi span { background: #e6f5e6; color: #333; }
+.ji span { background: #fce6e6; color: #333; }
+
+/* 未来30天 */
+.month-card {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0;
+  margin-bottom: 50px;
+}
+
+.month-card h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+#month-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  visibility: hidden;
+}
+
+/* 每天卡片 */
+.day {
+  padding: 6px 20px 20px 20px;               /* 缩小内间距 */
+  border-radius: 15px;
+  background: #fff;               /* 白色背景 */
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;                       /* 卡片内部元素间距 */
+  justify-content: center;
+  align-items: center;
+}
+
+.day h3 {
+  font-size: 0.95rem;             /* 缩小字体 */
+  color: #b35900;
+  text-align: center;
+}
+
+.day-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;                        /* 宜忌间距 */
+  width: 100%;
+  align-items: center;
+}
+
+.day-cards .title {
+  width: 36px;                     /* 外圆尺寸 */
+  height: 36px;
+  line-height: 36px;
+  font-size: 1.2rem;               /* 字体略小 */
+  border-radius: 50%;
+  font-weight: bold;
+  text-align: center;
+  margin: 4px 0 2px 0;             /* 上下间距调整 */
+}
+
+.day-cards .title.yi { border: 2px solid #4CAF50; background: #e6f5e6; color:#4CAF50;}
+.day-cards .title.ji {margin-top:20px; border: 2px solid #F44336; background: #fce6e6; color:#F44336;}
+
+.day-cards .card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 6px 8px;               /* 内间距缩小 */
+  border-radius: 10px;
+  min-height: 35px;
+  gap: 4px;
+  font-size: 0.9rem;              /* 内容字体缩小 */
+  align-items: center;            /* 垂直居中 */
+}
+
+.day-cards .yi { background: #e6f5e6; }
+.day-cards .ji { background: #fce6e6; }
+
+/* 响应式布局 */
+@media (max-width: 1024px) {
+  #month-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  #month-list { grid-template-columns: 1fr; }
+  .today { flex-direction: column; gap: 20px; align-items: center; }
+}
+
+/* 底部版权 */
+.copyright {
+  width: 100%;
+  text-align: center;
+  color: #8b4000;
+  font-size: 0.9rem;
+  margin-top: 50px;
+}
+.copyright a { color: #8b4000; text-decoration: none; }
+.copyright a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+
+<h1>今日宜忌</h1>
+<div class="date-box" id="date-box">加载中...</div>
+
+<div class="today">
+  <div class="card yi" id="yi-card">
+    <h2>宜</h2>
+    <div class="list">加载中...</div>
+  </div>
+  <div class="card ji" id="ji-card">
+    <h2>忌</h2>
+    <div class="list">加载中...</div>
+  </div>
+</div>
+
+<div class="month-card">
+  <h2>未来30天宜忌</h2>
+  <div id="month-list">加载中...</div>
+</div>
+
+<div class="copyright">
+  ©2025 <a href="https://www.xiaonvshi.com/" title="肖女士">肖女士</a> 版权所有
+</div>
+
+<script>
+const dateBox = document.getElementById('date-box');
+const yiCard = document.getElementById('yi-card').querySelector('.list');
+const jiCard = document.getElementById('ji-card').querySelector('.list');
+const monthList = document.getElementById('month-list');
+
+const now = new Date();
+const year = now.getFullYear();
+const month = now.getMonth() + 1;
+const day = now.getDate();
+dateBox.textContent = `${year}年${month}月${day}日`;
+
+// 今日宜忌
+fetch(`https://api.mrwang.com/date.php?type=yiji&year=${year}&month=${month}&day=${day}`)
+  .then(res=>res.json())
+  .then(data=>{
+    if(data.code!=="200") throw new Error("接口异常");
+    yiCard.innerHTML = data.data.yi.map(i=>`<span>${i}</span>`).join('') || '<span>无宜事项</span>';
+    jiCard.innerHTML = data.data.ji.map(i=>`<span>${i}</span>`).join('') || '<span>无忌事项</span>';
+  })
+  .catch(err=>{ yiCard.innerHTML=jiCard.innerHTML='<span>无法获取数据</span>'; console.error(err); });
+
+// 未来30天宜忌
+let loadedCount = 0;
+monthList.innerHTML=''; // 清空“加载中...”
+for(let i=1;i<=30;i++){
+  const d = new Date();
+  d.setDate(d.getDate()+i);
+  const y=d.getFullYear();
+  const m=d.getMonth()+1;
+  const dayNum=d.getDate();
+  const dayId=`day-${i}`;
+
+  const dayHtml = `
+    <div class="day">
+      <h3>${y}年${m}月${dayNum}日</h3>
+      <div class="day-cards">
+        <div class="title yi">宜</div>
+        <div class="card yi" id="${dayId}-yi">加载中...</div>
+        <div class="title ji">忌</div>
+        <div class="card ji" id="${dayId}-ji">加载中...</div>
+      </div>
+    </div>
+  `;
+  monthList.insertAdjacentHTML('beforeend', dayHtml);
+
+  fetch(`https://api.mrwang.com/date.php?type=yiji&year=${y}&month=${m}&day=${dayNum}`)
+    .then(res=>res.json())
+    .then(data=>{
+      if(data.code!=="200") throw new Error("接口异常");
+      document.getElementById(`${dayId}-yi`).innerHTML=data.data.yi.map(i=>`<span>${i}</span>`).join('')||'<span>无宜事项</span>';
+      document.getElementById(`${dayId}-ji`).innerHTML=data.data.ji.map(i=>`<span>${i}</span>`).join('')||'<span>无忌事项</span>';
+      loadedCount++;
+      if(loadedCount===30) monthList.style.visibility='visible';
+    })
+    .catch(err=>{
+      document.getElementById(`${dayId}-yi`).innerHTML='<span>无法获取数据</span>';
+      document.getElementById(`${dayId}-ji`).innerHTML='<span>无法获取数据</span>';
+      loadedCount++;
+      if(loadedCount===30) monthList.style.visibility='visible';
+      console.error(err);
+    });
+}
+</script>
+
+</body>
+</html>
